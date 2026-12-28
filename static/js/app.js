@@ -87,8 +87,9 @@ const render_login = () => {
                 <input placeholder="کد ورود" name="code" type="text" inputmode="numeric" maxlength="4" required>
                 <br><br>
                 <button class="btn" id="submit-login">ادامه</button>
-                <pre style="color: gray; font-size: 13px;">یک کد به حساب ایمیل شما ارسال شده.
-<a href="https://gmail.com/" target="_blank" rel="noopener noreferrer">لینک به ایمیل باکس شما</a></pre>
+                <p class="note">یک کد به حساب ایمیل شما ارسال شده.
+                <br>
+                <a href="https://gmail.com/" target="_blank" rel="noopener noreferrer">لینک به ایمیل باکس شما</a></p>
             `;
 
             document.getElementById('submit-login').addEventListener('click', async () => {
@@ -142,8 +143,11 @@ const render_main = () => {
     app.innerHTML = `
         <div>
             <h1>Li-Deploy</h1>
-            <pre>سرویس آپلود فایل های PHP شما برای تست در دپلویمنت.
-با قابلیت های متنوع.</pre>
+            <p class="note" style="color: var(--ink-soft); font-size: 15px;">
+                سرویس آپلود فایل های PHP شما برای تست در دپلویمنت.
+                <br>
+                با قابلیت های متنوع.
+            </p>
         </div>
     `;
 };
@@ -192,7 +196,7 @@ const render_project_management = async (projectCode) => {
 
                 <div>
                     <h2>${escapeHTML(project.name)}</h2>
-                    <p>کد پروژه: ${escapeHTML(project.code)}</p>
+                    <p>کد پروژه: <code>${escapeHTML(project.code)}</code></p>
                     <p>مدیر: ${escapeHTML(project.manager)}</p>
                     <p>
                         لینک پروژه:
@@ -265,9 +269,9 @@ const render_dashboard = async () => {
                     <hr>
                     <div class="flex">
                         <div>
-                            <span>سلام <span style="color: var(--accent);">${escapeHTML(data.user_email || '')}</span>!</span>
+                            <span>سلام <strong>${escapeHTML(data.user_email || '')}</strong>!</span>
                             <br>
-                            <span>تعداد پروژه ها : <span style="color: var(--accent);">${totalProjects}</span></span>
+                            <span>تعداد پروژه ها : <strong>${totalProjects}</strong></span>
                             <br><br>
                             <button id="logout-button">خروج از حساب</button>
                         </div>
@@ -375,7 +379,7 @@ const render_create_project = () => {
                         بازگشت به داشبورد
                     </button>
 
-                    <p style="color: gray; font-size: 13px;">
+                    <p class="note">
                         این سورس در صفحه ایندکس ("/") قرار می‌گیرد.
                     </p>
                 </div>
@@ -446,8 +450,8 @@ const render_create_project = () => {
             app.innerHTML = `
                 <div class="upload-status">
                     <h3>پروژه ساخته شد</h3>
-                    <p style="width:220px;">پروژه با موفقیت ساخته شد.</p>
-                    <p>کد پروژه: ${escapeHTML(data.project.code)}</p>
+                    <p>پروژه با موفقیت ساخته شد.</p>
+                    <p>کد پروژه: <code>${escapeHTML(data.project.code)}</code></p>
                     <button class="btn" id="open-project">ادامه</button>
                 </div>
             `;
