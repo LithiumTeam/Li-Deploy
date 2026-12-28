@@ -30,15 +30,24 @@ const request = async (url, options = {}) => {
 
 const render_login = () => {
     app.innerHTML = `
-        <div id="auth-box">
-            <h1>ورود به حساب</h1>
-            <input placeholder="ایمیل (پست الکترونیکی)" name="email" type="email" required>
-            <br><br>
-            <button class="btn" id="continue-login">ادامه</button>
+        <div class="page">
+            <div class="card">
+                <div class="card-head">
+                    <div>
+                        <h1>ورود به حساب</h1>
+                        <p class="card-sub">کد یک‌بارمصرف برای شما ارسال می‌شود</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <label class="field">
+                        <span class="field-label">ایمیل</span>
+                        <input placeholder="you@example.com" name="email" type="email" required>
+                    </label>
+                    <button class="btn" id="continue-login">ادامه</button>
+                </div>
+            </div>
         </div>
     `;
-
-    const authBox = document.getElementById('auth-box');
 
     const send_email = async (email) => {
         return await request('/api/login/index.php', {
@@ -73,7 +82,7 @@ const render_login = () => {
             return;
         }
 
-        authBox.innerHTML = '<div class="loader"></div>';
+        app.innerHTML = '<div class="loader"></div>';
 
         try {
             const result = await send_email(email);
@@ -82,14 +91,27 @@ const render_login = () => {
                 throw new Error(result.error || 'Email sending failed');
             }
 
-            authBox.innerHTML = `
-                <h1>کد ورود</h1>
-                <input placeholder="کد ورود" name="code" type="text" inputmode="numeric" maxlength="4" required>
-                <br><br>
-                <button class="btn" id="submit-login">ادامه</button>
-                <p class="note">یک کد به حساب ایمیل شما ارسال شده.
-                <br>
-                <a href="https://gmail.com/" target="_blank" rel="noopener noreferrer">لینک به ایمیل باکس شما</a></p>
+            app.innerHTML = `
+                <div class="page">
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h1>کد ورود</h1>
+                                <p class="card-sub">کد را از ایمیل خود دریافت کنید</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <label class="field">
+                                <span class="field-label">کد ۴ رقمی</span>
+                                <input placeholder="••••" name="code" type="text" inputmode="numeric" maxlength="4" required>
+                            </label>
+                            <button class="btn" id="submit-login">ادامه</button>
+                            <a class="note-link" href="https://gmail.com/" target="_blank" rel="noopener noreferrer">
+                                لینک به ایمیل باکس شما
+                            </a>
+                        </div>
+                    </div>
+                </div>
             `;
 
             document.getElementById('submit-login').addEventListener('click', async () => {
@@ -101,7 +123,7 @@ const render_login = () => {
                     return;
                 }
 
-                authBox.innerHTML = '<div class="loader"></div>';
+                app.innerHTML = '<div class="loader"></div>';
 
                 try {
                     const result = await check_code(code);
@@ -116,9 +138,20 @@ const render_login = () => {
                 } catch (error) {
                     console.error(error);
 
-                    authBox.innerHTML = `
-                        <h2>کد وارد شده معتبر نیست!</h2>
-                        <button class="btn" id="retry-login">تلاش مجدد</button>
+                    app.innerHTML = `
+                        <div class="page">
+                            <div class="card">
+                                <div class="card-head">
+                                    <div>
+                                        <h1>کد وارد شده معتبر نیست!</h1>
+                                        <p class="card-sub">کد اشتباه است یا منقضی شده است</p>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <button class="btn" id="retry-login">تلاش مجدد</button>
+                                </div>
+                            </div>
+                        </div>
                     `;
 
                     document.getElementById('retry-login').addEventListener('click', render_login);
@@ -128,10 +161,20 @@ const render_login = () => {
         } catch (error) {
             console.error(error);
 
-            authBox.innerHTML = `
-                <h2>خطا در ارسال درخواست!</h2>
-                <p>${escapeHTML(error.message)}</p>
-                <button class="btn" id="retry-login">تلاش مجدد</button>
+            app.innerHTML = `
+                <div class="page">
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <h1>خطا در ارسال درخواست!</h1>
+                                <p class="card-sub">${escapeHTML(error.message)}</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <button class="btn" id="retry-login">تلاش مجدد</button>
+                        </div>
+                    </div>
+                </div>
             `;
 
             document.getElementById('retry-login').addEventListener('click', render_login);
@@ -140,27 +183,54 @@ const render_login = () => {
 };
 
 const render_main = () => {
+    document.title = 'Li-Deploy';
+
     app.innerHTML = `
-        <div>
-            <h1>Li-Deploy</h1>
-            <p class="note" style="color: var(--ink-soft); font-size: 15px;">
-                سرویس آپلود فایل های PHP شما برای تست در دپلویمنت.
-                <br>
-                با قابلیت های متنوع.
-            </p>
+        <div class="page">
+            <div class="page-head">
+                <div>
+                    <h1>Li-Deploy</h1>
+                    <p class="page-sub">سرویس آپلود فایل PHP برای تست در محیط دپلویمنت</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn" id="main-login">ورود</button>
+                </div>
+            </div>
+            <div class="card wide">
+                <div class="card-body">
+                    <p class="card-sub">
+                        سورس PHP خود را آپلود کنید و آن را به صورت رایگان در یک محیط دپلویمنت تست کنید.
+                        پس از ساخت پروژه، لینک اختصاصی دریافت می‌کنید.
+                    </p>
+                </div>
+            </div>
         </div>
     `;
+
+    document.getElementById('main-login').addEventListener('click', () => {
+        update(1);
+    });
 };
 
 const render_project_management = async (projectCode) => {
     document.title = 'Li-Deploy | مدیریت پروژه';
 
     app.innerHTML = `
-        <div>
-            <h1>مدیریت پروژه</h1>
-            <hr>
-            <div class="loader"></div>
-            <button class="btn" id="back-dashboard">بازگشت به داشبورد</button>
+        <div class="page">
+            <div class="page-head">
+                <div>
+                    <h1>مدیریت پروژه</h1>
+                    <p class="page-sub">مشاهده جزئیات و پیکربندی پروژه</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn secondary" id="back-dashboard">بازگشت به داشبورد</button>
+                </div>
+            </div>
+            <div class="card wide">
+                <div class="card-body" id="project-detail">
+                    <div class="loader"></div>
+                </div>
+            </div>
         </div>
     `;
 
@@ -189,45 +259,42 @@ const render_project_management = async (projectCode) => {
             throw new Error('اطلاعات پروژه دریافت نشد.');
         }
 
-        app.innerHTML = `
-            <div>
-                <h1>مدیریت پروژه</h1>
-                <hr>
-
-                <div>
-                    <h2>${escapeHTML(project.name)}</h2>
-                    <p>کد پروژه: <code>${escapeHTML(project.code)}</code></p>
-                    <p>مدیر: ${escapeHTML(project.manager)}</p>
-                    <p>
-                        لینک پروژه:
+        document.getElementById('project-detail').innerHTML = `
+            <dl class="detail-list">
+                <div class="detail-item">
+                    <dt>نام پروژه</dt>
+                    <dd>${escapeHTML(project.name)}</dd>
+                </div>
+                <div class="detail-item">
+                    <dt>کد پروژه</dt>
+                    <dd><code>${escapeHTML(project.code)}</code></dd>
+                </div>
+                <div class="detail-item">
+                    <dt>مدیر</dt>
+                    <dd>${escapeHTML(project.manager)}</dd>
+                </div>
+                <div class="detail-item">
+                    <dt>لینک پروژه</dt>
+                    <dd>
                         <a href="${escapeHTML(project.url)}" target="_blank" rel="noopener noreferrer">
                             ${escapeHTML(project.url)}
                         </a>
-                    </p>
-                    <p>تاریخ ساخت: ${escapeHTML(project.created_at)}</p>
+                    </dd>
                 </div>
-
-                <br>
-                <button class="btn" id="back-dashboard">
-                    بازگشت به داشبورد
-                </button>
-            </div>
+                <div class="detail-item">
+                    <dt>تاریخ ساخت</dt>
+                    <dd>${escapeHTML(project.created_at)}</dd>
+                </div>
+            </dl>
         `;
-
-        document.getElementById('back-dashboard').addEventListener('click', () => {
-            update(2);
-        });
 
     } catch (error) {
         console.error(error);
 
-        app.innerHTML = `
-            <div>
-                <h2>خطا در دریافت پروژه</h2>
+        document.getElementById('project-detail').innerHTML = `
+            <div class="empty-state">
                 <p>${escapeHTML(error.message)}</p>
-                <button class="btn" id="back-dashboard">
-                    بازگشت به داشبورد
-                </button>
+                <button class="btn secondary" id="back-dashboard">بازگشت به داشبورد</button>
             </div>
         `;
 
@@ -259,26 +326,42 @@ const render_dashboard = async () => {
         }
 
         const deleteButton = hasProjects
-            ? '<br><br><button id="delete-project" class="btn">حذف پروژه</button>'
+            ? '<button id="delete-project" class="btn danger">حذف پروژه</button>'
             : '';
 
         app.innerHTML = `
-            <div>
-                <h1>داشبورد</h1>
-                <div>
-                    <hr>
-                    <div class="flex">
-                        <div>
-                            <span>سلام <strong>${escapeHTML(data.user_email || '')}</strong>!</span>
-                            <br>
-                            <span>تعداد پروژه ها : <strong>${totalProjects}</strong></span>
-                            <br><br>
-                            <button id="logout-button">خروج از حساب</button>
-                        </div>
+            <div class="page">
+                <div class="page-head">
+                    <div>
+                        <h1>داشبورد</h1>
+                        <p class="page-sub">سلام <strong>${escapeHTML(data.user_email || '')}</strong></p>
+                    </div>
+                    <div class="page-actions">
+                        <button id="logout-button">خروج از حساب</button>
+                    </div>
+                </div>
 
-                        <div>
+                <div class="grid">
+                    <div class="card stat-card">
+                        <div class="stat-value">${totalProjects}</div>
+                        <div class="stat-label">پروژه ساخته شده</div>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-value" style="font-size: 16px; padding: 8px 0;">${hasProjects ? '<code>' + escapeHTML(data.project_code || '') + '</code>' : '—'}</div>
+                        <div class="stat-label">کد پروژه فعلی</div>
+                    </div>
+
+                    <div class="card actions-card">
+                        <div class="card-head">
+                            <div>
+                                <h2>اقدامات</h2>
+                                <p class="card-sub">مدیریت پروژه فعلی</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
                             ${content}
-                            ${deleteButton}
+                            ${deleteButton ? '<div class="btn-row">' + deleteButton + '</div>' : ''}
                         </div>
                     </div>
                 </div>
@@ -338,11 +421,22 @@ const render_dashboard = async () => {
         console.error(error);
 
         app.innerHTML = `
-            <div>
-                <h2>خطا در دریافت اطلاعات داشبورد</h2>
-                <p>${escapeHTML(error.message)}</p>
-                <button class="btn" id="retry-dashboard">تلاش مجدد</button>
-                <button class="btn" id="back-login">ورود به حساب</button>
+            <div class="page">
+                <div class="page-head">
+                    <div>
+                        <h1>داشبورد</h1>
+                        <p class="page-sub">خطا در دریافت اطلاعات</p>
+                    </div>
+                </div>
+                <div class="card wide">
+                    <div class="card-body">
+                        <p>${escapeHTML(error.message)}</p>
+                        <div class="btn-row">
+                            <button class="btn secondary" id="retry-dashboard">تلاش مجدد</button>
+                            <button class="btn secondary" id="back-login">ورود به حساب</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         `;
 
@@ -358,38 +452,48 @@ const render_create_project = () => {
     document.title = 'Li-Deploy | ساخت پروژه';
 
     app.innerHTML = `
-        <div>
-            <h1>ساخت پروژه جدید</h1>
-            <hr>
-
-            <form id="project-form">
+        <div class="page">
+            <div class="page-head">
                 <div>
-                    <input type="text" id="project-name" placeholder="نام پروژه" required>
+                    <h1>ساخت پروژه جدید</h1>
+                    <p class="page-sub">سورس PHP خود را آپلود کنید</p>
                 </div>
-                <br>
+                <div class="page-actions">
+                    <button class="btn secondary" id="back-dashboard">بازگشت به داشبورد</button>
+                </div>
+            </div>
 
-                <div>
+            <form id="project-form" class="card wide">
+                <div class="card-body">
+                    <div class="field-row">
+                        <label class="field grow">
+                            <span class="field-label">نام پروژه</span>
+                            <input type="text" id="project-name" placeholder="my-project" required>
+                        </label>
+                    </div>
+
                     <input type="file" id="php-source" accept=".php" hidden required>
 
-                    <label for="php-source" class="btn">
-                        آپلود سورس PHP
-                    </label>
-                    <br><br>
-                    <button class="btn" id="back-dashboard">
-                        بازگشت به داشبورد
-                    </button>
+                    <div class="btn-row">
+                        <label for="php-source" class="btn">آپلود سورس PHP</label>
+                        <button type="button" class="btn secondary" id="back-dashboard-2">بازگشت به داشبورد</button>
+                    </div>
 
                     <p class="note">
                         این سورس در صفحه ایندکس ("/") قرار می‌گیرد.
                     </p>
-                </div>
 
-                <div id="upload-result"></div>
+                    <div id="upload-result"></div>
+                </div>
             </form>
         </div>
     `;
 
     document.getElementById('back-dashboard').addEventListener('click', () => {
+        update(2);
+    });
+
+    document.getElementById('back-dashboard-2').addEventListener('click', () => {
         update(2);
     });
 
@@ -448,11 +552,24 @@ const render_create_project = () => {
             }
 
             app.innerHTML = `
-                <div class="upload-status">
-                    <h3>پروژه ساخته شد</h3>
-                    <p>پروژه با موفقیت ساخته شد.</p>
-                    <p>کد پروژه: <code>${escapeHTML(data.project.code)}</code></p>
-                    <button class="btn" id="open-project">ادامه</button>
+                <div class="page">
+                    <div class="page-head">
+                        <div>
+                            <h1>پروژه ساخته شد</h1>
+                            <p class="page-sub">پروژه با موفقیت ساخته شد.</p>
+                        </div>
+                    </div>
+                    <div class="card wide">
+                        <div class="card-body">
+                            <dl class="detail-list">
+                                <div class="detail-item">
+                                    <dt>کد پروژه</dt>
+                                    <dd><code>${escapeHTML(data.project.code)}</code></dd>
+                                </div>
+                            </dl>
+                            <button class="btn" id="open-project">ادامه</button>
+                        </div>
+                    </div>
                 </div>
             `;
 
@@ -464,10 +581,16 @@ const render_create_project = () => {
             console.error(error);
 
             app.innerHTML = `
-                <div class="upload-status">
-                    <h3>خطا در ساخت پروژه</h3>
-                    <p>${escapeHTML(error.message)}</p>
-                    <button class="btn" id="back-dashboard">بازگشت به داشبورد</button>
+                <div class="page">
+                    <div class="page-head">
+                        <div>
+                            <h1>خطا در ساخت پروژه</h1>
+                            <p class="page-sub">${escapeHTML(error.message)}</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn secondary" id="back-dashboard">بازگشت به داشبورد</button>
+                        </div>
+                    </div>
                 </div>
             `;
 

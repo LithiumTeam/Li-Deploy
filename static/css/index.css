@@ -38,19 +38,19 @@ body {
 h1 {
     font-size: 22px;
     font-weight: 700;
-    margin: 0 0 14px;
+    margin: 0;
 }
 
 h2 {
     font-size: 16px;
     font-weight: 600;
-    margin: 0 0 10px;
+    margin: 0;
 }
 
 h3 {
     font-size: 15px;
     font-weight: 600;
-    margin: 0 0 8px;
+    margin: 0;
 }
 
 p {
@@ -85,20 +85,7 @@ hr {
     margin: 16px 0;
 }
 
-.note {
-    color: var(--ink-faint);
-    font-size: 12.5px;
-    line-height: 1.9;
-    margin: 14px 0;
-}
-
-.note a {
-    color: var(--ink-soft);
-}
-
-.note a:hover {
-    color: var(--ink);
-}
+/* ====== Header ====== */
 
 header {
     display: flex;
@@ -129,7 +116,6 @@ header img {
 header h2 {
     font-size: 15px;
     font-weight: 700;
-    margin: 0;
     direction: ltr;
 }
 
@@ -152,13 +138,121 @@ header nav a:hover {
     cursor: pointer;
 }
 
+/* ====== Page layout ====== */
+
 main {
     flex: 1;
     width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     padding: 48px 20px;
+}
+
+.page {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.page-sub {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.page-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* ====== Cards ====== */
+
+.card {
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.card.wide {
+    padding: 0;
+}
+
+.card-head {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.card-body {
+    padding: 18px;
+}
+
+.card-sub {
+    color: var(--ink-soft);
+    font-size: 13px;
+    margin: 4px 0 0;
+}
+
+/* ====== Grid ====== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+}
+
+.stat-card {
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+}
+
+/* ====== Forms ====== */
+
+.field {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.field-label {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-bottom: 5px;
+}
+
+.field .grow input {
+    width: 100%;
+}
+
+.field-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.field-row .grow {
+    flex: 1;
 }
 
 input {
@@ -182,7 +276,8 @@ input:focus {
     border-color: var(--ink);
 }
 
-button[type="submit"],
+/* ====== Buttons ====== */
+
 .btn {
     display: inline-block;
     padding: 9px 18px;
@@ -198,15 +293,112 @@ button[type="submit"],
     transition: var(--transition);
 }
 
-button[type="submit"]:hover,
 .btn:hover {
     background: var(--bg);
     color: var(--ink);
 }
 
+.btn.secondary {
+    background: none;
+    color: var(--ink);
+}
+
+.btn.secondary:hover {
+    background: var(--bg);
+}
+
+.btn.danger {
+    background: none;
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.btn.danger:hover {
+    background: var(--danger);
+    color: var(--bg);
+}
+
+.btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+/* ====== Detail list ====== */
+
+.detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.detail-item dt {
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+
+.detail-item dd {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* ====== Loader ====== */
+
+.loader {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--line);
+    border-top-color: var(--ink);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* ====== Misc ====== */
+
+.note {
+    color: var(--ink-faint);
+    font-size: 12.5px;
+    line-height: 1.9;
+    margin: 14px 0;
+}
+
+.note-link {
+    display: inline-block;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    margin-top: 12px;
+}
+
+.note-link:hover {
+    color: var(--ink);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 20px;
+    color: var(--ink-soft);
+}
+
+.empty-state p {
+    margin-bottom: 14px;
+}
+
 #logout-button {
     display: block;
-    margin-top: 14px;
     padding: 8px 14px;
     border: 1px solid var(--danger);
     border-radius: var(--radius);
@@ -222,22 +414,7 @@ button[type="submit"]:hover,
     color: var(--bg);
 }
 
-.flex {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 40px;
-}
-
-.loader {
-    width: 22px;
-    height: 22px;
-    border: 2px solid var(--line);
-    border-top-color: var(--ink);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-}
+/* ====== Footer ====== */
 
 footer {
     width: 100%;
