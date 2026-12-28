@@ -149,6 +149,7 @@ header nav a {
 header nav a:hover {
     color: var(--ink);
     text-decoration: none;
+    cursor: pointer;
 }
 
 main {

@@ -26,7 +26,6 @@ $logged_in = ($_SESSION['logged_in'] ?? false) === true;
                 echo '<a id="dashboard-page">داشبورد</a>';
             }
         ?>
-        <a id="support-page">پشتیبانی</a>
         <a href="https://lithiumteam.github.io" target="_blank">وبسایت لیتیوم</a>
     </nav>
 </header>
