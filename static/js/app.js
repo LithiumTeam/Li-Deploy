@@ -439,7 +439,7 @@ const render_dashboard = async () => {
                         <p>${escapeHTML(error.message)}</p>
                         <div class="btn-row">
                             <button class="btn secondary" id="retry-dashboard">تلاش مجدد</button>
-                            <button class="btn secondary" id="back-login">ورود به حساب</button>
+                            ${!logged_in ? '<button class="btn secondary" id="back-login">ورود به حساب</button>' : ''}
                         </div>
                     </div>
                 </div>
@@ -448,9 +448,13 @@ const render_dashboard = async () => {
 
         document.getElementById('retry-dashboard').addEventListener('click', render_dashboard);
 
-        document.getElementById('back-login').addEventListener('click', () => {
-            update(1);
-        });
+        const backLogin = document.getElementById('back-login');
+
+        if (backLogin) {
+            backLogin.addEventListener('click', () => {
+                update(1);
+            });
+        }
     }
 };
 
