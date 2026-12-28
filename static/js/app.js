@@ -185,6 +185,10 @@ const render_login = () => {
 const render_main = () => {
     document.title = 'Li-Deploy';
 
+    const loginAction = logged_in
+        ? ''
+        : '<div class="page-actions"><button class="btn" id="main-login">ورود</button></div>';
+
     app.innerHTML = `
         <div class="page">
             <div class="page-head">
@@ -192,9 +196,7 @@ const render_main = () => {
                     <h1>Li-Deploy</h1>
                     <p class="page-sub">سرویس آپلود فایل PHP برای تست در محیط دپلویمنت</p>
                 </div>
-                <div class="page-actions">
-                    <button class="btn" id="main-login">ورود</button>
-                </div>
+                ${loginAction}
             </div>
             <div class="card wide">
                 <div class="card-body">
@@ -207,9 +209,13 @@ const render_main = () => {
         </div>
     `;
 
-    document.getElementById('main-login').addEventListener('click', () => {
-        update(1);
-    });
+    const loginButton = document.getElementById('main-login');
+
+    if (loginButton) {
+        loginButton.addEventListener('click', () => {
+            update(1);
+        });
+    }
 };
 
 const render_project_management = async (projectCode) => {
